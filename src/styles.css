@@ -1,0 +1,323 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   ORG BRAND PALETTE — edit this block only to
+   re-skin the site for a different organization
+   ============================================ */
+@theme inline {
+  --font-display: "Sora", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-deep: var(--primary-deep);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-emerald-brand: var(--emerald-brand);
+  --color-gold: var(--gold);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ivory: var(--ivory);
+  --color-charcoal: var(--charcoal);
+  --color-trust-50: var(--trust-50);
+  --color-trust-100: var(--trust-100);
+  --color-trust-200: var(--trust-200);
+  --color-trust-300: var(--trust-300);
+  --color-trust-400: var(--trust-400);
+  --color-trust-500: var(--trust-500);
+  --color-trust-600: var(--trust-600);
+  --color-trust-700: var(--trust-700);
+  --color-trust-800: var(--trust-800);
+  --color-trust-900: var(--trust-900);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-muted: var(--brand-muted);
+  --color-impact: var(--impact);
+  --color-impact-foreground: var(--impact-foreground);
+  --color-urgent: var(--urgent);
+  --color-urgent-foreground: var(--urgent-foreground);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-glass: var(--surface-glass);
+
+  --radius-card: 1rem;
+  --radius-badge: 9999px;
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  --shadow-elevation: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+}
+
+/* ------------------------------------------------------------
+   Ahlel Kheyir logo colors (sampled from logo.jpg)
+   Deep navy   #124472  oklch(0.38 0.094 250) -> --primary (+ --primary-deep, --surface-dark)
+   Logo teal   #3EBABF  oklch(0.72 0.107 203) -> --accent / --gold / --trust-500
+   Arc blue    #317EA1  oklch(0.56 0.092 231) -> --brand-500
+   Dark teal   #215262  oklch(0.41 0.059 223) -> --emerald-brand
+   Urgent orange and destructive red are functional, not brand colors.
+   ------------------------------------------------------------ */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.985 0.004 235);
+  --foreground: oklch(0.26 0.05 252);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.26 0.05 252);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.26 0.05 252);
+  --primary: oklch(0.38 0.094 250);
+  --primary-foreground: oklch(0.985 0.004 235);
+  --primary-deep: oklch(0.28 0.07 252);
+  --secondary: oklch(0.96 0.01 235);
+  --secondary-foreground: oklch(0.38 0.094 250);
+  --muted: oklch(0.96 0.01 235);
+  --muted-foreground: oklch(0.5 0.035 245);
+  --accent: oklch(0.724 0.107 202);
+  --accent-foreground: oklch(0.22 0.05 252);
+  --gold: oklch(0.724 0.107 202);
+  --emerald-brand: oklch(0.42 0.065 222);
+  --ivory: oklch(0.985 0.004 235);
+  --charcoal: oklch(0.26 0.05 252);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0.004 235);
+  --border: oklch(0.91 0.012 235);
+  --input: oklch(0.91 0.012 235);
+  --ring: oklch(0.38 0.094 250);
+
+  --trust-50: oklch(0.972 0.018 203);
+  --trust-100: oklch(0.945 0.038 203);
+  --trust-200: oklch(0.895 0.065 203);
+  --trust-300: oklch(0.835 0.088 203);
+  --trust-400: oklch(0.775 0.102 203);
+  --trust-500: oklch(0.724 0.107 203);
+  --trust-600: oklch(0.6 0.095 207);
+  --trust-700: oklch(0.5 0.08 212);
+  --trust-800: oklch(0.4 0.063 218);
+  --trust-900: oklch(0.3 0.048 225);
+  --brand-50: oklch(0.965 0.02 231);
+  --brand-100: oklch(0.93 0.04 231);
+  --brand-200: oklch(0.87 0.065 231);
+  --brand-300: oklch(0.79 0.085 231);
+  --brand-400: oklch(0.68 0.095 231);
+  --brand-500: oklch(0.561 0.092 231);
+  --brand-600: oklch(0.5 0.09 235);
+  --brand-700: oklch(0.44 0.09 242);
+  --brand-800: oklch(0.36 0.085 248);
+  --brand-900: oklch(0.28 0.07 252);
+
+  --brand: oklch(0.5 0.092 234);
+  --brand-foreground: oklch(0.985 0.004 235);
+  --brand-muted: oklch(0.95 0.025 231);
+  --impact: oklch(0.68 0.1 205);
+  --impact-foreground: oklch(0.16 0.04 252);
+  --urgent: oklch(0.66 0.19 42);
+  --urgent-foreground: oklch(0.16 0.02 250);
+  --surface-muted: oklch(0.973 0.006 235);
+  --surface-dark: oklch(0.25 0.065 252);
+  --surface-glass: oklch(1 0 0 / 0.75);
+}
+
+.dark {
+  --background: oklch(0.17 0.04 252);
+  --foreground: oklch(0.975 0.005 235);
+  --card: oklch(0.22 0.045 252);
+  --card-foreground: oklch(0.975 0.005 235);
+  --popover: oklch(0.22 0.045 252);
+  --popover-foreground: oklch(0.975 0.005 235);
+  --primary: oklch(0.82 0.075 212);
+  --primary-foreground: oklch(0.2 0.045 252);
+  --secondary: oklch(0.28 0.045 250);
+  --secondary-foreground: oklch(0.975 0.005 235);
+  --muted: oklch(0.28 0.045 250);
+  --muted-foreground: oklch(0.74 0.035 235);
+  --accent: oklch(0.3 0.05 245);
+  --accent-foreground: oklch(0.975 0.005 235);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.975 0.005 235);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.65 0.06 225);
+
+  --trust-50: oklch(0.93 0.04 203);
+  --trust-100: oklch(0.88 0.07 203);
+  --trust-200: oklch(0.82 0.09 203);
+  --trust-300: oklch(0.77 0.1 203);
+  --trust-400: oklch(0.72 0.105 203);
+  --trust-500: oklch(0.67 0.105 203);
+  --trust-600: oklch(0.6 0.095 207);
+  --trust-700: oklch(0.52 0.085 212);
+  --trust-800: oklch(0.42 0.068 218);
+  --trust-900: oklch(0.32 0.05 225);
+  --brand-50: oklch(0.9 0.03 231);
+  --brand-100: oklch(0.84 0.05 231);
+  --brand-200: oklch(0.78 0.075 231);
+  --brand-300: oklch(0.72 0.09 231);
+  --brand-400: oklch(0.66 0.095 231);
+  --brand-500: oklch(0.6 0.095 231);
+  --brand-600: oklch(0.68 0.09 233);
+  --brand-700: oklch(0.58 0.09 238);
+  --brand-800: oklch(0.48 0.085 244);
+  --brand-900: oklch(0.38 0.07 250);
+
+  --brand: oklch(0.72 0.09 228);
+  --brand-foreground: oklch(0.16 0.04 252);
+  --brand-muted: oklch(0.3 0.05 240);
+  --impact: oklch(0.74 0.1 205);
+  --impact-foreground: oklch(0.16 0.04 252);
+  --urgent: oklch(0.74 0.17 42);
+  --urgent-foreground: oklch(0.16 0.02 250);
+  --surface-muted: oklch(0.25 0.045 250);
+  --surface-dark: oklch(0.14 0.035 252);
+  --surface-glass: oklch(0.22 0.045 252 / 0.7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 78rem;
+  padding-inline: 1.25rem;
+
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility link-underline {
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+
+  &:hover {
+    background-size: 100% 2px;
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility hero-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--primary-foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--primary-foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 30% 40%, black, transparent 70%);
+}
+
+@utility hero-in {
+  opacity: 0;
+  animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+section[id] {
+  scroll-margin-top: 6.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
